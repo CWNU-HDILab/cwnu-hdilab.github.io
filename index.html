@@ -337,6 +337,9 @@ details.proj summary:hover .c2{color:var(--accent)}
 .mem .w li+li{margin-top:4px}
 .mem .w li span{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
 .mem .c{grid-column:11/13;font-size:14px;text-align:right;overflow-wrap:anywhere}
+.mem .r .st{display:block;margin-top:6px;font-size:13.5px;color:var(--ink)}
+.subg{margin-top:24px}
+.subg h3{font-size:15px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .none{padding:28px 0;font-size:15px;color:var(--muted);border-bottom:1px solid var(--rule)}
 
 /* ---------- news page ---------- */
@@ -405,6 +408,7 @@ details.proj summary:hover .c2{color:var(--accent)}
 .mem .n .ph{width:96px;margin-bottom:14px}
 .nimg{margin:16px 0 0;max-width:520px}
 .nimg img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--paper-2)}
+.nimg.contain img{object-fit:contain}
 .nimg figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
 .ledger .nimg{margin-top:16px}
 .nrow .nimg+*{margin-top:0}
@@ -520,9 +524,9 @@ const AREAS = {
   sys: {
     en: "Physical AI & Data Systems",
     ko: "피지컬 AI와 데이터 시스템",
-    desc: "현실의 설비와 환경을 데이터로 다루는 시스템을 연구합니다. 디지털트윈과 생성형 AI 기반 합성 데이터 구축, 초음파 위상배열(PAUT) 데이터 기반 결함 탐지, V2X 환경의 이벤트 소싱 데이터 아키텍처, 무인 항공기 운용자 인증, 농업 데이터 분석을 포함합니다.",
+    desc: "현실의 설비와 환경을 데이터로 다루는 시스템을 연구합니다. 디지털트윈과 생성형 AI 기반 합성 데이터 구축, 초음파 위상배열(PAUT) 데이터 기반 결함 탐지, V2X 환경의 이벤트 소싱 데이터 아키텍처, BLE 신호 기반 실내 측위를 위한 측정값 선별, 무인 항공기 운용자 인증, 농업 데이터 분석을 포함합니다.",
     short: "디지털트윈, 합성 데이터, 산업 결함 탐지, V2X 데이터 아키텍처처럼 현실의 시스템을 데이터로 다룹니다.",
-    kw: ["Physical AI", "Digital Twin", "Synthetic Data", "Defect Detection", "Event Sourcing & CQRS", "V2X"]
+    kw: ["Physical AI", "Digital Twin", "Synthetic Data", "Defect Detection", "Indoor Positioning (BLE RSSI)", "Event Sourcing & CQRS", "V2X"]
   },
   edu: {
     en: "AI, SW & Quantum Education",
@@ -538,6 +542,7 @@ const AREA_ORDER = ["beh", "sys", "edu"];
    index: SCIE | Scopus | KCI | International | Domestic | Book
    members: 연구실 구성원 key (PEOPLE 참조) */
 const PUBS = [
+  {id:"j00", type:"journal", index:"SCIE", year:2026, date:"2026-11-27", area:"sys", title:"Prediction Interval-Based Statistical Reliability Gate for BLE RSSI Measurement Selection", authors:"Insun Yoo, Jung-In Choi", venue:"Computers, Materials & Continua", detail:"Published online 27 November 2026", doi:"10.32604/cmc.2026.092111"},
   {id:"j0", type:"journal", index:"SCIE", year:2026, date:"2026-10", area:"edu", members:["jang"], title:"“It Works, but I Don’t Know Why”: Uncritical Use, Verification Behavior and Perceived Understanding in Non-CS Students’ Generative AI-Assisted Programming Projects", authors:"Yeeun Jang, Jung-In Choi", venue:"Applied Sciences", detail:"16(20), 10056", doi:"10.3390/app162010056"},
   {id:"j1", type:"journal", index:"KCI", year:2026, area:"edu", title:"Research Trends in AI Literacy After the Emergence of Generative AI: A Bibliometric Analysis", authors:"Eun-Hee Goo, Jung-In Choi", venue:"Journal of The Korea Society of Computer and Information", detail:"31(9), 281–293", url:"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003383557"},
   {id:"j2", type:"journal", index:"Scopus", year:2026, area:"edu", title:"What motivates university students to learn AI?: The role of competency and interest in educational demand", authors:"Yue Li, Yong-Jik Lee, Jung-In Choi", venue:"International Journal of Systematic Innovation", detail:"10(4)", doi:"10.6977/IJoSI.202607_10(4).026140045", url:"https://doi.org/10.6977/IJoSI.202607_10%284%29.026140045"},
@@ -558,6 +563,10 @@ const PUBS = [
   {id:"j17", type:"journal", index:"KCI", year:2021, area:"beh", title:"Study on Driver’s Distraction Research Trend and Deep Learning Based Behavior Recognition Model", authors:"Sangkon Han, Jung-In Choi", venue:"Journal of the Korea Society of Computer and Information", detail:"26(11), 173–182", doi:"10.9708/jksci.2021.26.11.173"},
   {id:"j18", type:"journal", index:"KCI", year:2020, area:"sys", title:"Case Studies and Trends in Data Reproduction and Distributed Processing using Event Sourcing and CQRS Pattern", authors:"Sangkon Han, Jung-In Choi, Gyun Woo", venue:"Journal of KIISE", detail:"47(12), 1101–1110", url:"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002655909"},
 
+  {id:"c-ksc1", type:"conference", index:"Domestic", year:2026, date:"2026-12-21", area:"sys", members:["jang","jo"], title:"생성형 AI 기반 Blender Python 코드 생성의 파이프라인 단계별 실패 유형 분석", authors:"장예은, 조아정, 최정인", venue:"한국소프트웨어종합학술대회 (KSC 2026), 경주화백컨벤션센터"},
+  {id:"c-ksc2", type:"conference", index:"Domestic", year:2026, date:"2026-12-21", area:"sys", members:["jang","myeong"], title:"열화 및 관측 조건에 따른 AprilTag 패밀리의 검출 강건성 비교", authors:"장예은, 명소희, 최정인", venue:"한국소프트웨어종합학술대회 (KSC 2026), 경주화백컨벤션센터"},
+  {id:"c-icste", type:"conference", index:"International", year:2026, date:"2026-12-20", area:"sys", members:["jo"], title:"Where LLM-Generated Blender Code Fails", authors:"A-Jeong Jo, Jung-In Choi", venue:"The 16th International Conference on Software Technology and Engineering (ICSTE 2026), Kobe, Japan"},
+  {id:"c-cap", type:"conference", index:"Domestic", year:2026, date:"2026-11-20", area:"sys", award:"아이디어상", members:["kang","myeong","seo","lee","jo"], title:"공공자전거 이용 편의와 선제적 재배치를 위한 예측 기반 지원 시스템", authors:"강준민, 명소희, 서연두, 이채민, 조아정 (지도교수 최정인)", venue:"한국산학기술학회 2026년 캡스톤디자인 경진대회"},
   {id:"c1", type:"conference", index:"International", year:2026, date:"2026-08-11", area:"beh", award:"Best Paper Award", members:["myeong","jang"], title:"Performance Analysis of a State-Aware Speech Enhancement Model Using Robot Operating-State Information", authors:"Sohee Myeong, Yeeun Jang, Jung-In Choi", venue:"The 15th International Conference on Smart Media & Applications"},
   {id:"c2", type:"conference", index:"International", year:2026, date:"2026-08-11", area:"edu", members:["seo","jang","kang"], title:"From AI Literacy to Generative AI Literacy: An Analysis of Research Themes and Knowledge Structures", authors:"Yeon-Du Seo, Yeeun Jang, Junmin Kang, Jung-In Choi", venue:"The 15th International Conference on Smart Media & Applications"},
   {id:"c3", type:"conference", index:"International", year:2026, date:"2026-08-11", area:"beh", members:["lee"], title:"Speech-Based Age Group Classification for Age-Adaptive Human–Vehicle Interaction in Autonomous Driving", authors:"Chae-Min Lee, Jung-In Choi", venue:"The 15th International Conference on Smart Media & Applications"},
@@ -588,7 +597,10 @@ const PROJECTS = [
   {id:"v2x", short:"V2X 운전자 주의 산만 감지", title:"V2X 환경에서 차량 내부·외부·주변 사용자 그룹의 행동 인식 기법을 활용한 운전자 주의 산만 유발 감지 연구", agency:"한국연구재단", program:"이공학개인기초연구", role:"연구책임자", start:"2018-07-01", end:"2021-05-31", summary:"V2X 환경에서 차량 내부, 외부, 주변 사용자 그룹의 행동을 인식해 운전자의 주의 산만을 유발하는 상황을 감지하는 연구입니다.", areas:["beh","sys"], pubs:["j17","j10"]}
 ];
 
-/* 구성원: 이름, 소속, 관심 분야, 이메일, 개인 홈페이지(homepage)를 입력합니다.
+/* 구성원 상태(status): active(현재 활동, 기본값) | leave(휴학) | completed(연구 활동 종료)
+   period: 활동 기간, note: 상태 설명(예: "군 복무"). 졸업생은 alumni에 넣습니다.
+   active가 아닌 구성원은 People 페이지 아래쪽 "Former & On-leave Researchers"에 상태별로 나뉘어 표시되고, 이메일은 공개되지 않습니다.
+   구성원: 이름, 소속, 관심 분야, 이메일, 개인 홈페이지(homepage)를 입력합니다.
    사진: images 폴더에 올린 뒤 photo:"images/people/jang.jpg"처럼 경로를 적습니다. (세로 4:5 비율 권장, 비워 두면 사진 없이 표시)
    alumni 예시: {ko:"홍길동", en:"Gil-Dong Hong", role:"M.S., 2027", now:"현재 소속", email:"", homepage:""} */
 const PEOPLE = {
@@ -604,15 +616,15 @@ const PEOPLE = {
     service:[["2025.06 –","국립창원대학교 입학취업처 부처장"],["2025.01 –","국립창원대학교 AI융합기초영역 책임교수"],["2024.08 – 2027.07","한국발명진흥회 지식재산 가치평가 품질관리 사업 외부전문가"]]
   },
   graduate: [
-    {key:"jang", ko:"장예은", en:"Yeeun Jang", role:"Master’s student", dept:"Dept. of Artificial Intelligence Engineering", interests:["Physical AI","Digital Twin","OpenUSD"], email:"20267317@gs.cwnu.ac.kr", homepage:"", photo:"images/jang.jpg"}
+    {key:"jang", ko:"장예은", en:"Yeeun Jang", role:"Master’s student", status:"active", dept:"Dept. of Artificial Intelligence Convergence Engineering", interests:["Physical AI","Digital Twin","OpenUSD"], email:"20267317@gs.cwnu.ac.kr", homepage:"", photo:"images/jang.jpg"}
   ],
   undergraduate: [
-    {key:"kang", ko:"강준민", en:"Junmin Kang", role:"Research Intern", dept:"Dept. of AI Electrical Engineering", interests:[], email:"03junmin@naver.com", homepage:"", photo:"images/kang.jpg"},
-    {key:"myeong", ko:"명소희", en:"Sohee Myeong", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"myeongsohui390@gmail.com", homepage:"", photo:"images/meong.jpg"},
-    {key:"park", ko:"박지성", en:"", role:"Research Intern (on leave)", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"", homepage:"", photo:"images/park.jpg"},
-    {key:"seo", ko:"서연두", en:"Yeon-Du Seo", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"yeondu060307@naver.com", homepage:"", photo:"images/seo.jpg"},
-    {key:"lee", ko:"이채민", en:"Chae-Min Lee", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"k32833997@gmail.com", homepage:"", photo:"images/lee.png"},
-    {key:"jo", ko:"조아정", en:"A-Jeong Jo", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"choajung06@naver.com", homepage:"", photo:"images/jo.jpg"}
+    {key:"kang", status:"completed", period:"2026.03 – 2026.11", ko:"강준민", en:"Junmin Kang", role:"Research Intern", dept:"Dept. of AI Electrical Engineering", interests:[], email:"03junmin@naver.com", homepage:"", photo:"images/kang.jpg"},
+    {key:"myeong", status:"completed", period:"2026.03 – 2026.11", ko:"명소희", en:"Sohee Myeong", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"myeongsohui390@gmail.com", homepage:"", photo:"images/meong.jpg"},
+    {key:"park", status:"leave", note:"군 복무", ko:"박지성", en:"", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"", homepage:"", photo:"images/park.jpg"},
+    {key:"seo", status:"active", period:"2026.03 –", ko:"서연두", en:"Yeon-Du Seo", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"yeondu060307@naver.com", homepage:"", photo:"images/seo.jpg"},
+    {key:"lee", status:"completed", period:"2026.03 – 2026.11", ko:"이채민", en:"Chae-Min Lee", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"k32833997@gmail.com", homepage:"", photo:"images/lee.png"},
+    {key:"jo", status:"active", period:"2026.03 –", ko:"조아정", en:"A-Jeong Jo", role:"Research Intern", dept:"Dept. of Artificial Intelligence Engineering", interests:[], email:"choajung06@naver.com", homepage:"", photo:"images/jo.jpg"}
   ],
   alumni: []
 };
@@ -633,12 +645,17 @@ const COURSES = [
 
 /* cat: 논문 게재 | 학술대회 | 수상 | 연구과제 | 연구실 소식
    사진(선택): image:"images/news/2026-icsma.jpg", alt:"사진 설명", caption:"사진 아래에 표시할 문구" (가로 3:2 비율 권장)
+   상장처럼 잘리면 안 되는 세로 이미지는 fit:"contain"을 붙이면 잘리지 않고 전체가 보입니다.
    여러 장: images:[{src:"images/news/a.jpg", alt:"...", caption:"..."}, {src:"images/news/b.jpg", alt:"..."}]
    홈 화면에는 첫 번째 사진만, News 페이지에는 전부 표시됩니다. */
 const NEWS = [
-  {date:"2026-11-01", cat:"연구과제", upcoming:true, text:"과학기술정보통신부 인공지능혁신인재양성사업 D.AX 대학원 과제가 시작됩니다. 사업 기간은 2031년 12월까지입니다.", link:"#/projects"},
+  {date:"2026-12-21", cat:"학술대회", text:"경주화백컨벤션센터에서 열리는 한국소프트웨어종합학술대회(KSC 2026)에서 연구실 구성원의 논문 2편을 발표합니다. 생성형 AI가 만든 Blender Python 코드의 파이프라인 단계별 실패 유형 분석(장예은, 조아정)과 열화 및 관측 조건에 따른 AprilTag 패밀리의 검출 강건성 비교(장예은, 명소희)입니다.", link:"#/publications?q=KSC 2026"},
+  {date:"2026-12-20", cat:"학술대회", text:"조아정 학생이 일본 고베에서 열리는 국제학술대회 ICSTE 2026(The 16th International Conference on Software Technology and Engineering)에서 ‘Where LLM-Generated Blender Code Fails’를 발표합니다.", link:"#/publications?q=ICSTE"},
+  {date:"2026-11-27", cat:"논문 게재", text:"BLE 실내 측위에서 RSSI 측정값을 통계적으로 선별하는 예측구간 기반 Statistical Reliability Gate 연구가 Computers, Materials & Continua(SCIE)에 게재되었습니다.", link:"#/publications?q=BLE"},
+  {date:"2026-11-20", cat:"수상", text:"강준민, 명소희, 서연두, 이채민, 조아정 학생이 한국산학기술학회 2026년 캡스톤디자인 경진대회에 ‘공공자전거 이용 편의와 선제적 재배치를 위한 예측 기반 지원 시스템’으로 출전해 아이디어상을 받았습니다. 발표는 서연두, 조아정 학생이 맡았습니다.", link:"#/publications?q=공공자전거", images:[{src:"images/capstone_2026.jpg", alt:"한국산학기술학회 2026년 캡스톤디자인 경진대회 아이디어상 상장", fit:"contain"}]},
+  {date:"2026-11-01", cat:"연구과제", text:"과학기술정보통신부 인공지능혁신인재양성사업 D.AX 대학원 과제를 시작했습니다. 사업 기간은 2031년 12월까지입니다.", link:"#/projects"},
   {date:"2026-10", cat:"논문 게재", text:"비전공 학생의 생성형 AI 활용 프로그래밍 프로젝트에서 무비판적 사용, 검증 행동, 이해도 인식을 분석한 장예은 학생의 논문이 Applied Sciences(SCIE)에 게재되었습니다.", link:"#/publications?q=It Works"},
-  {date:"2026-08-11", cat:"수상", text:"명소희, 장예은 학생의 논문 ‘Performance Analysis of a State-Aware Speech Enhancement Model Using Robot Operating-State Information’이 The 15th International Conference on Smart Media & Applications에서 Best Paper Award를 받았습니다.", link:"#/publications?q=State-Aware", images:[{src:"images/sma_best_1.png", alt:"상장"}, {src:"images/sma_best.png", alt:"Best Paper Award 시상 사진"}]},
+  {date:"2026-08-11", cat:"수상", text:"명소희, 장예은 학생의 논문 ‘Performance Analysis of a State-Aware Speech Enhancement Model Using Robot Operating-State Information’이 The 15th International Conference on Smart Media & Applications에서 Best Paper Award를 받았습니다.", link:"#/publications?q=State-Aware", images:[{src:"images/sma_best_1.png", alt:"상장", fit:"contain"}, {src:"images/sma_best.png", alt:"Best Paper Award 시상 사진"}]},
   {date:"2026-08-11", cat:"학술대회", text:"The 15th International Conference on Smart Media & Applications 학회에서 연구실 구성원의 논문 4편을 발표했습니다.", link:"#/publications?type=conference", images:[{src:"images/sma_1.jpg", alt:"단체사진1"},{src:"images/sma_2.jpg", alt:"단체사진"}]},
   {date:"2026-07-01", cat:"연구과제", text:"한국연구재단 국가연구소 사업(NRL 2.0) SMR² 플랫폼 국가연구소 과제를 시작했습니다.", link:"#/projects"},
   {date:"2026-07", cat:"연구과제", text:"국립창원대학교 앵커사업단 과제 ‘Physical AI 기반 중량물 이송 전동트롤리 원격운용 디지털트윈 플랫폼 개발’을 시작했습니다.", link:"#/projects"},
@@ -659,8 +676,8 @@ const CONTACT = {
   postal:"51140",
   address:"경상남도 창원시 의창구 창원대학로 20",
   addressEn:"20 Changwondaehak-ro, Uichang-gu, Changwon, Gyeongsangnam-do 51140, Republic of Korea",
-  lab:"4호관(Eon AI) 301호",
-  office:"86호관 307호"
+  lab:"4호관 301호",
+  office:"86호관 307호, 1호관 207호"
 };
 
 /* =========================================================
@@ -690,11 +707,12 @@ const linkOf = p => p.doi ? "https://doi.org/" + p.doi.replace(/\(/g,"%28").repl
 function newsImg(n, max){
   const list = (n.images && n.images.length ? n.images : (n.image ? [{src:n.image, alt:n.alt, caption:n.caption}] : [])).slice(0, max || 99);
   if(!list.length) return "";
-  const fig = im => `<figure class="nimg"><img src="${esc(im.src)}" alt="${esc(im.alt||"")}" loading="lazy" onerror="this.parentNode.style.display='none'">${im.caption?`<figcaption>${esc(im.caption)}</figcaption>`:""}</figure>`;
+  const fig = im => `<figure class="nimg${im.fit==="contain"?" contain":""}"><img src="${esc(im.src)}" alt="${esc(im.alt||"")}" loading="lazy" onerror="this.parentNode.style.display='none'">${im.caption?`<figcaption>${esc(im.caption)}</figcaption>`:""}</figure>`;
   if(list.length === 1) return fig(list[0]);
   return `<div class="ngal${list.length % 2 ? " odd" : ""}">${list.map(fig).join("")}</div>`;
 }
 const photoOf = (src, alt) => src ? `<img class="ph" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : "";
+const isUpcoming = d => !!d && d.length === 10 && parseD(d) > TODAY;
 const byId = id => PUBS.find(p => p.id === id);
 function sortPubs(list){
   return [...list].sort((a,b) => (b.year - a.year) || ((b.date||"") > (a.date||"") ? 1 : (b.date||"") < (a.date||"") ? -1 : 0) || (a.type === "journal" ? -1 : 1));
@@ -731,6 +749,7 @@ function pubItem(p, q, opts={}){
     <div class="side-meta">
       <span class="${idxCls}">${IDX_LABEL[p.index]}</span>
       ${p.award ? `<span class="award">${esc(p.award)}</span>` : ""}
+      ${isUpcoming(p.date) ? `<span>발표 예정</span>` : ""}
       ${p.doi ? `<a href="${esc(link)}" target="_blank" rel="noopener">DOI</a>` : (link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${p.type==="book" ? "도서 정보" : "원문"}</a>` : "")}
     </div>
   </li>`;
@@ -779,7 +798,7 @@ function gantt(){
    ========================================================= */
 function pageHome(){
   const recentJ = sortPubs(PUBS.filter(p => p.type==="journal" && (p.index==="SCIE"||p.index==="Scopus"))).slice(0,6);
-  const news = [...NEWS].filter(n => !n.upcoming).slice(0,4);
+  const news = [...NEWS].filter(n => !n.upcoming && !isUpcoming(n.date)).slice(0,4);
   const ongoing = PROJECTS.filter(p => status(p).k !== "done").length;
   return `
   <section class="hero wrap" aria-labelledby="hero-t">
@@ -862,7 +881,7 @@ function pageResearch(){
   <header class="phead wrap grid">
     <h1 class="display">Research</h1>
     <p class="ph-ko">연구 분야</p>
-    <p class="lede"> 연구 논문은 주제별로 세 개의 흐름이 나타납니다. 각 분야는 서로 다른 데이터를 다루지만, 사람을 관찰하고 이해하는 AI라는 질문을 공유합니다.</p>
+    <p class="lede">연구실의 논문과 학술대회 발표를 주제별로 다시 묶으면 세 개의 흐름이 나타납니다. 각 분야는 서로 다른 데이터를 다루지만, 사람을 관찰하고 이해하는 AI라는 질문을 공유합니다.</p>
   </header>
   ${AREA_ORDER.map(k => { const a = AREAS[k], c = counts(k);
     const list = sortPubs(PUBS.filter(p => p.area === k));
@@ -927,6 +946,7 @@ function pagePublications(params){
   <header class="phead wrap grid">
     <h1 class="display">Publications</h1>
     <p class="ph-ko">논문 및 연구실적</p>
+    <p class="lede">학술지 논문 ${j}편(SCIE ${s}편 포함), 학술대회 발표 ${c}편, 저서 2권을 연도순으로 정리했습니다. 전체 인용 정보는 <a href="${PEOPLE.pi.scholar}" target="_blank" rel="noopener">Google Scholar</a>에서 확인할 수 있습니다.</p>
   </header>
   <div class="pubs-page wrap grid">
     <aside class="filters" aria-label="논문 검색과 필터">
@@ -984,23 +1004,28 @@ function pageProjects(){
   </div>`;
 }
 
+const isActive = m => !m.status || m.status === "active";
+const PAST_GROUPS = [["leave","휴학 중"],["completed","연구 활동 종료"]];
 function memberRows(list, emptyText){
   if(!list.length) return `<p class="none">${emptyText}</p>`;
   return list.map(m => {
+    const past = !isActive(m);
     const work = m.key ? sortPubs(PUBS.filter(p => (p.members||[]).includes(m.key))) : [];
     return `<article class="mem">
       <div class="n">${photoOf(m.photo, m.ko + " 사진")}<b>${esc(m.ko)}</b>${m.en?`<span>${esc(m.en)}</span>`:""}</div>
-      <div class="r">${esc(m.role)}<br><span class="muted">${esc(m.dept||m.now||"")}</span></div>
+      <div class="r">${esc(m.role)}<br><span class="muted">${esc(m.dept||m.now||"")}</span>${m.period||m.note?`<span class="st">${m.note?esc(m.note)+(m.period?", ":""):""}${m.period?`<span class="tnum">${esc(m.period)}</span>`:""}</span>`:""}</div>
       <div class="w">
         ${m.interests && m.interests.length ? `<h4>연구 관심 분야</h4><p>${m.interests.map(esc).join(", ")}</p>` : ""}
         ${work.length ? `<h4 ${m.interests&&m.interests.length?'style="margin-top:12px"':""}>발표 논문</h4><ul>${work.map(p=>`<li><span>${p.year}</span>${p.type==="journal"?`<span style="color:${p.index==="SCIE"?"var(--accent)":"var(--ink)"};font-weight:650;font-size:12.5px">${p.index}</span>`:""}${p.award?`<span style="color:var(--accent);font-weight:600;font-size:12.5px">${esc(p.award)}</span>`:""}${esc(p.title)}</li>`).join("")}</ul>` : ""}
       </div>
-      <div class="c">${m.email?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:""}${m.homepage?`<br><a href="${esc(m.homepage)}" target="_blank" rel="noopener">홈페이지</a>`:""}</div>
+      <div class="c">${m.email&&!past?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:""}${m.homepage?`<br><a href="${esc(m.homepage)}" target="_blank" rel="noopener">홈페이지</a>`:""}</div>
     </article>`;
   }).join("");
 }
 function pagePeople(){
   const pi = PEOPLE.pi;
+  const grads = PEOPLE.graduate.filter(isActive), ugs = PEOPLE.undergraduate.filter(isActive);
+  const past = [...PEOPLE.graduate, ...PEOPLE.undergraduate].filter(m => !isActive(m));
   const cv = (h, rows) => `<h3>${h}</h3><ul>${rows.map(([d,t])=>`<li><span>${esc(d)}</span>${esc(t)}</li>`).join("")}</ul>`;
   return `
   <header class="phead wrap grid">
@@ -1026,10 +1051,13 @@ function pagePeople(){
       </div>
     </section>
 
-    <section class="grp" aria-labelledby="g-t"><div class="grp-h"><h2 id="g-t">Graduate Students</h2><span>대학원생 ${PEOPLE.graduate.length}명</span></div>
-      ${memberRows(PEOPLE.graduate, "현재 등록된 대학원생이 없습니다.")}</section>
-    <section class="grp" aria-labelledby="u-t"><div class="grp-h"><h2 id="u-t">Undergraduate Researchers</h2><span>학부 연구생 ${PEOPLE.undergraduate.length}명</span></div>
-      ${memberRows(PEOPLE.undergraduate, "현재 등록된 학부 연구생이 없습니다.")}</section>
+    <section class="grp" aria-labelledby="g-t"><div class="grp-h"><h2 id="g-t">Graduate Students</h2><span>대학원생 ${grads.length}명</span></div>
+      ${memberRows(grads, "현재 활동 중인 대학원생이 없습니다.")}</section>
+    <section class="grp" aria-labelledby="u-t"><div class="grp-h"><h2 id="u-t">Undergraduate Researchers</h2><span>학부 연구생 ${ugs.length}명</span></div>
+      ${memberRows(ugs, "현재 활동 중인 학부 연구생이 없습니다.")}</section>
+    ${past.length ? `<section class="grp" aria-labelledby="f-t"><div class="grp-h"><h2 id="f-t">Former &amp; On-leave Researchers</h2><span>${PAST_GROUPS.map(([k,h]) => [h, past.filter(m=>m.status===k).length]).filter(x=>x[1]).map(([h,n]) => `${h} ${n}명`).join(", ")}</span></div>
+      ${PAST_GROUPS.map(([k,h]) => { const l = past.filter(m => m.status === k); return l.length ? `<div class="subg"><h3>${h}</h3>${memberRows(l, "")}</div>` : ""; }).join("")}
+    </section>` : ""}
     <section class="grp" aria-labelledby="a-t"><div class="grp-h"><h2 id="a-t">Alumni</h2><span>졸업생</span></div>
       ${memberRows(PEOPLE.alumni, "등록된 졸업생이 아직 없습니다.")}</section>
   </div>`;
@@ -1048,7 +1076,7 @@ function pageTeaching(){
   <header class="phead wrap grid">
     <h1 class="display">Teaching</h1>
     <p class="ph-ko">강의</p>
-    <p class="lede">국립창원대학교에서 담당하는 대학원과 학부 강의입니다. 수강 신청은 학교 시스템을 통해 신청해주세요.</p>
+    <p class="lede">국립창원대학교에서 담당하는 대학원과 학부 강의입니다. 수강 신청은 학교 시스템에서 해 주세요. 강의 문의는 <a href="mailto:${CONTACT.email}">메일</a>로 보내 주시면 담당 교수나 조교가 답변합니다.</p>
   </header>
   <div class="teach-page wrap">
     <div class="tmx-scroll">
@@ -1091,7 +1119,7 @@ function renderNews(){
       <div class="yr">${y}</div>
       <div style="grid-column:3/13">${list.filter(n=>n.date.startsWith(y)).map(n => `<article class="nrow" style="grid-template-columns:repeat(10,minmax(0,1fr))">
         <time datetime="${n.date}" style="grid-column:1/3">${fmt(n.date)}</time>
-        <span class="cat" style="grid-column:3/5">${esc(n.cat)}${n.upcoming?`<span class="tag">예정</span>`:""}</span>
+        <span class="cat" style="grid-column:3/5">${esc(n.cat)}${n.upcoming||isUpcoming(n.date)?`<span class="tag">예정</span>`:""}</span>
         <div style="grid-column:5/11"><p>${n.link?`<a href="${n.link}">${esc(n.text)}</a>`:esc(n.text)}</p>${newsImg(n)}</div>
       </article>`).join("")}</div>
     </section>`).join("");
